@@ -16,8 +16,9 @@ build/
 apphosting.emulator.yaml
 serviceAccountKey.json
 
-# Firebase
+# Firebase & Vercel
 .firebase/
+.vercel/
 firebase-debug.log
 firebase-debug.*.log
 firestore-debug.log
