@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" fill="none">
+  <rect width="1600" height="1000" fill="#F4F4F5"/>
+  <rect x="0" y="988" width="1600" height="12" fill="#0A0A0A"/>
+  <rect x="0" y="988" width="220" height="12" fill="#C4161C"/>
+  <g opacity="0.22">
+    <line x1="0" y1="680" x2="1600" y2="680" stroke="#A1A1AA" stroke-width="2"/>
+  </g>
+  <g transform="translate(460 330)">
+    <path d="M80 220L178 96C198 70 230 56 264 56H442C478 56 512 72 532 100L600 220" stroke="#18181B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M36 220H644C662 220 676 234 676 252V288C676 298 668 306 658 306H22C12 306 4 298 4 288V252C4 234 18 220 36 220Z" fill="#18181B"/>
+    <circle cx="164" cy="304" r="52" fill="#F4F4F5" stroke="#0A0A0A" stroke-width="14"/>
+    <circle cx="516" cy="304" r="52" fill="#F4F4F5" stroke="#0A0A0A" stroke-width="14"/>
+    <rect x="240" y="138" width="196" height="6" fill="#C4161C"/>
+  </g>
+  <text x="800" y="760" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" letter-spacing="6" fill="#0A0A0A">SAIF CANADA AUTO</text>
+  <text x="800" y="802" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" letter-spacing="1.5" fill="#52525B">SHOWROOM PHOTOGRAPHY PENDING • SURREY, BC</text>
+</svg>

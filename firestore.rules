@@ -1,0 +1,376 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — Saif Canada Auto (Cloud Firestore)
+// ===============================================================
+//
+// Collection: vehicles
+// Document ID: Auto-generated vehicleId
+// Public read (dealership inventory & live VDPs across InStock, Pending, SoldOut).
+// Admin-only create, update, and delete. No PII is stored in this collection.
+// Fields (all required; no additional fields permitted):
+//   - slug: string (required, 3..200 chars, lowercase kebab-case ^[a-z0-9]+(-[a-z0-9]+)*$)
+//   - previousSlugs: list<string> (required, max 50 items, each 1..200 chars)
+//   - year: int (required, 1980..2100)
+//   - make: string (required, 1..60 chars)
+//   - model: string (required, 1..80 chars)
+//   - trim: string (required, 1..80 chars)
+//   - stockNumber: string (required, 2..32 chars)
+//   - vin: string (required, exact 17 chars, ISO 3779 ^[A-HJ-NPR-Z0-9]{17}$)
+//   - price: number (required, > 0 and <= 2000000 CAD)
+//   - mileage: number (required, >= 0 and <= 2000000 km)
+//   - exteriorColor: string (required, 1..60 chars)
+//   - interiorColor: string (required, 1..60 chars)
+//   - drivetrain: string (required, enum: AWD | FWD | RWD | 4WD | 4x4)
+//   - transmission: string (required, enum: Automatic | CVT | Manual |
+//       Dual-Clutch Automatic | Single-Speed Automatic)
+//   - fuelType: string (required, enum: Gasoline | Hybrid | Plug-in Hybrid |
+//       Electric | Diesel)
+//   - engine: string (required, 1..100 chars)
+//   - bodyStyle: string (required, enum: SUV | Sedan | Truck | Hatchback |
+//       Coupe | Minivan | Wagon | Convertible | Van)
+//   - condition: string (required, enum: Used | New)
+//   - status: string (required, enum: InStock | Pending | SoldOut)
+//   - carfaxUrl: string (required, empty string '' or valid http(s):// URL <= 2048 chars)
+//   - images: list<VehicleImage> (required, max 30 items; each map has only
+//       url, alt, storagePath?, width?, height?, isPrimary?)
+//   - description: string (required, 1..6000 chars)
+//   - features: list<string> (required, max 40 items, each 1..120 chars)
+//   - createdAt: timestamp | ISO-8601 string (required, immutable after creation)
+//   - updatedAt: timestamp | ISO-8601 string (required)
+//
+// Collection: admins
+// Document ID: Firebase Auth UID ({uid})
+// Managed exclusively server-side via Firebase Admin SDK.
+// Authenticated users may get ONLY their own document; list and all client writes denied.
+// Fields (server-managed):
+//   - active: bool (must be true to grant dealership admin privileges)
+//
+// Collection: inquiries
+// Document ID: Auto-generated inquiryId
+// Contains customer PII (fullName, email, phone, message).
+// Public create ONLY with strict schema validation and status == 'new'.
+// Admin-only read, update (createdAt immutable), and delete.
+// Fields (only the following 11 keys permitted):
+//   - vehicleId: string (optional, 0..120 chars)
+//   - vehicleSlug: string (optional, 0..200 chars)
+//   - vehicleTitle: string (optional, 0..200 chars)
+//   - stockNumber: string (optional, 0..40 chars)
+//   - inquiryType: string (required, enum: general | test-drive | carfax |
+//       financing | trade-in)
+//   - fullName: string (required, 2..120 chars)
+//   - email: string (required, valid email format, 5..160 chars)
+//   - phone: string (required, 7..32 chars)
+//   - message: string (required, 10..2000 chars)
+//   - status: string (required, 'new' on create; enum: new | contacted | closed)
+//   - createdAt: timestamp | ISO-8601 string (required, recent if timestamp on create,
+//       immutable after creation)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    // Authority derived solely from trusted custom claims OR
+    // server-managed admins/{uid} document with active == true.
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.get('admin', false) == true ||
+        (
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get('active', false) == true
+        )
+      );
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidUrl(url) {
+      return url is string &&
+        url.size() >= 8 &&
+        url.size() <= 2048 &&
+        (url.matches('^https://[^\\s]+$') || url.matches('^http://[^\\s]+$'));
+    }
+
+    function isValidImageUrl(url) {
+      return url is string &&
+        url.size() >= 2 &&
+        url.size() <= 2048 &&
+        (
+          url.matches('^https://[^\\s]+$') ||
+          url.matches('^http://[^\\s]+$') ||
+          (url.matches('^/[^/\\s][^\\s]*$') && !url.matches('.*\\.\\..*'))
+        );
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 5 &&
+        email.size() <= 160 &&
+        email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
+    }
+
+    function isValidIsoDateString(val) {
+      return val is string &&
+        val.size() >= 19 &&
+        val.size() <= 35 &&
+        val.matches('^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?(Z|[+-]\\d{2}:\\d{2})$');
+    }
+
+    function isValidTimestampValue(val) {
+      return val is timestamp || isValidIsoDateString(val);
+    }
+
+    function isRecent(time) {
+      return time is timestamp &&
+        time > request.time - duration.value(5, 'm') &&
+        time <= request.time;
+    }
+
+    function isValidList(val, maxSize) {
+      return val is list && val.size() <= maxSize;
+    }
+
+    // ===============================================================
+    // Domain Validators (Invoked on BOTH create and update)
+    // ===============================================================
+
+    function isValidVehicleImage(img) {
+      return img is map &&
+        img.keys().hasOnly(['url', 'alt', 'storagePath', 'width', 'height', 'isPrimary']) &&
+        img.keys().hasAll(['url', 'alt']) &&
+        isValidImageUrl(img.url) &&
+        isValidString(img.alt, 0, 240) &&
+        (!('storagePath' in img) || (
+          isValidString(img.storagePath, 0, 500) &&
+          !img.storagePath.matches('.*\\.\\..*')
+        )) &&
+        (!('width' in img) || (img.width is int && img.width >= 100 && img.width <= 8000)) &&
+        (!('height' in img) || (img.height is int && img.height >= 100 && img.height <= 8000)) &&
+        (!('isPrimary' in img) || img.isPrimary is bool);
+    }
+
+    function vehicleFields() {
+      return [
+        'slug',
+        'previousSlugs',
+        'year',
+        'make',
+        'model',
+        'trim',
+        'stockNumber',
+        'vin',
+        'price',
+        'mileage',
+        'exteriorColor',
+        'interiorColor',
+        'drivetrain',
+        'transmission',
+        'fuelType',
+        'engine',
+        'bodyStyle',
+        'condition',
+        'status',
+        'carfaxUrl',
+        'images',
+        'description',
+        'features',
+        'createdAt',
+        'updatedAt'
+      ];
+    }
+
+    function isValidVehicle(data) {
+      return hasOnlyAllowedFields(data, vehicleFields()) &&
+        hasRequiredFields(data, vehicleFields()) &&
+        isValidString(data.slug, 3, 200) &&
+        data.slug.matches('^[a-z0-9]+(-[a-z0-9]+)*$') &&
+        isValidList(data.previousSlugs, 50) &&
+        (data.previousSlugs.size() == 0 || (
+          isValidString(data.previousSlugs[0], 1, 200) &&
+          isValidString(data.previousSlugs[data.previousSlugs.size() - 1], 1, 200)
+        )) &&
+        data.year is int && data.year >= 1980 && data.year <= 2100 &&
+        isValidString(data.make, 1, 60) &&
+        isValidString(data.model, 1, 80) &&
+        isValidString(data.trim, 1, 80) &&
+        isValidString(data.stockNumber, 2, 32) &&
+        data.vin is string && data.vin.size() == 17 &&
+        data.vin.matches('^[A-HJ-NPR-Z0-9]{17}$') &&
+        data.price is number && data.price > 0 && data.price <= 2000000 &&
+        data.mileage is number && data.mileage >= 0 && data.mileage <= 2000000 &&
+        isValidString(data.exteriorColor, 1, 60) &&
+        isValidString(data.interiorColor, 1, 60) &&
+        data.drivetrain is string &&
+        data.drivetrain in ['AWD', 'FWD', 'RWD', '4WD', '4x4'] &&
+        data.transmission is string &&
+        data.transmission in [
+          'Automatic',
+          'CVT',
+          'Manual',
+          'Dual-Clutch Automatic',
+          'Single-Speed Automatic'
+        ] &&
+        data.fuelType is string &&
+        data.fuelType in ['Gasoline', 'Hybrid', 'Plug-in Hybrid', 'Electric', 'Diesel'] &&
+        isValidString(data.engine, 1, 100) &&
+        data.bodyStyle is string &&
+        data.bodyStyle in [
+          'SUV',
+          'Sedan',
+          'Truck',
+          'Hatchback',
+          'Coupe',
+          'Minivan',
+          'Wagon',
+          'Convertible',
+          'Van'
+        ] &&
+        data.condition is string &&
+        data.condition in ['Used', 'New'] &&
+        data.status is string &&
+        data.status in ['InStock', 'Pending', 'SoldOut'] &&
+        data.carfaxUrl is string &&
+        (data.carfaxUrl == '' || isValidUrl(data.carfaxUrl)) &&
+        isValidList(data.images, 30) &&
+        (data.images.size() == 0 || (
+          isValidVehicleImage(data.images[0]) &&
+          isValidVehicleImage(data.images[data.images.size() - 1])
+        )) &&
+        isValidString(data.description, 1, 6000) &&
+        isValidList(data.features, 40) &&
+        (data.features.size() == 0 || (
+          isValidString(data.features[0], 1, 120) &&
+          isValidString(data.features[data.features.size() - 1], 1, 120)
+        )) &&
+        isValidTimestampValue(data.createdAt) &&
+        isValidTimestampValue(data.updatedAt);
+    }
+
+    function inquiryAllowedFields() {
+      return [
+        'vehicleId',
+        'vehicleSlug',
+        'vehicleTitle',
+        'stockNumber',
+        'inquiryType',
+        'fullName',
+        'email',
+        'phone',
+        'message',
+        'status',
+        'createdAt'
+      ];
+    }
+
+    function inquiryRequiredFields() {
+      return [
+        'inquiryType',
+        'fullName',
+        'email',
+        'phone',
+        'message',
+        'status',
+        'createdAt'
+      ];
+    }
+
+    function isValidInquiry(data) {
+      return hasOnlyAllowedFields(data, inquiryAllowedFields()) &&
+        hasRequiredFields(data, inquiryRequiredFields()) &&
+        isValidOptionalString(data, 'vehicleId', 120) &&
+        isValidOptionalString(data, 'vehicleSlug', 200) &&
+        isValidOptionalString(data, 'vehicleTitle', 200) &&
+        isValidOptionalString(data, 'stockNumber', 40) &&
+        data.inquiryType is string &&
+        data.inquiryType in ['general', 'test-drive', 'carfax', 'financing', 'trade-in'] &&
+        isValidString(data.fullName, 2, 120) &&
+        isValidEmail(data.email) &&
+        isValidString(data.phone, 7, 32) &&
+        isValidString(data.message, 10, 2000) &&
+        data.status is string &&
+        data.status in ['new', 'contacted', 'closed'] &&
+        isValidTimestampValue(data.createdAt);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Public dealership inventory & live VDPs (InStock, Pending, SoldOut).
+    // Strictly admin-only writes with full schema validation on create & update.
+    match /vehicles/{vehicleId} {
+      allow read: if true;
+
+      allow create: if isAdmin() &&
+        isValidVehicle(request.resource.data);
+
+      allow update: if isAdmin() &&
+        isValidVehicle(request.resource.data) &&
+        areImmutableFieldsUnchanged(['createdAt']) &&
+        request.resource.data.createdAt == resource.data.createdAt;
+
+      allow delete: if isAdmin();
+    }
+
+    // Server-managed dealership admin allowlist.
+    // Authenticated users may only read their own document; no listing or client writes.
+    match /admins/{uid} {
+      allow get: if isOwner(uid);
+      allow list, create, update, delete: if false;
+    }
+
+    // Customer inquiries (contains PII).
+    // Public submissions allowed ONLY with strict schema validation and status == 'new'.
+    // Admin-only reads, updates (with immutable createdAt), and deletes.
+    match /inquiries/{inquiryId} {
+      allow create: if isValidInquiry(request.resource.data) &&
+        request.resource.data.status == 'new' &&
+        (!(request.resource.data.createdAt is timestamp) || isRecent(request.resource.data.createdAt));
+
+      allow read: if isAdmin();
+
+      allow update: if isAdmin() &&
+        isValidInquiry(request.resource.data) &&
+        areImmutableFieldsUnchanged(['createdAt']) &&
+        request.resource.data.createdAt == resource.data.createdAt;
+
+      allow delete: if isAdmin();
+    }
+
+    // Default deny-all fallback for any other document or subcollection
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

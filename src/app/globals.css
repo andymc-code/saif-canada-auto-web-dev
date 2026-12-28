@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+:root {
+  --surface-canvas: #ffffff;
+  --surface-subtle: #f7f7f8;
+  --surface-card: #ffffff;
+  --ink-primary: #0a0a0a;
+  --ink-charcoal: #18181b;
+  --ink-muted: #52525b;
+  --brand-black: #0a0a0a;
+  --brand-crimson: #c4161c;
+  --brand-crimson-hover: #9e1116;
+  --border-subtle: #e5e7eb;
+  --focus-ring: #c4161c;
+}
+
+html {
+  scroll-behavior: smooth;
+  color: var(--ink-primary);
+  background-color: var(--surface-canvas);
+}
+
+body {
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+/* High-contrast accessible focus outlines */
+:where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Accessible visually-hidden utility (keeps focusable skip links visible on focus) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  background: var(--brand-black);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgb(10 10 10 / 0.28);
+}
+
+/* Modern form control ergonomics (prevents iOS zoom, WCAG touch targets) */
+.form-control {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-block-size: 44px;
+}
+
+@media (pointer: coarse) {
+  .form-control {
+    min-block-size: 48px;
+  }
+}
+
+/* Post-interaction validation states via :user-invalid + fallback class */
+.form-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--brand-crimson);
+  background-color: #fef2f2;
+}
+
+.field-error-msg {
+  display: none;
+  color: var(--brand-crimson);
+  font-size: 0.875rem;
+  margin-block-start: 0.25rem;
+}
+
+.form-control:is(:user-invalid, .user-invalid-fallback) + .field-error-msg {
+  display: block;
+}
+
+/* Native modal <dialog>: prevent scroll-chaining without locking body overflow */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-inline-size: min(92vw, 34rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  padding: 0;
+  box-shadow: 0 25px 50px -12px rgb(10 10 10 / 0.35);
+}
+
+dialog.lightbox-dialog:modal {
+  max-inline-size: min(95vw, 72rem);
+  background: #0a0a0a;
+  border-color: #27272a;
+}
+
+dialog::backdrop {
+  background: rgb(10 10 10 / 0.78);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Responsive Admin Data Table using Container Queries + Sticky Context */
+.admin-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(70vh, 720px);
+  container-type: inline-size;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  background: var(--surface-card);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.admin-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: #f7f7f8;
+}
+
+.admin-table thead th {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  color: #18181b;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.admin-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.admin-table tbody th,
+.admin-table tbody td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid #f4f4f5;
+  vertical-align: middle;
+}
+
+.admin-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--surface-card);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+@container (width < 780px) {
+  .admin-table,
+  .admin-table thead,
+  .admin-table tbody,
+  .admin-table tr,
+  .admin-table th,
+  .admin-table td {
+    display: block;
+  }
+
+  .admin-table thead {
+    display: none;
+  }
+
+  .admin-table tbody tr {
+    margin: 0.75rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: var(--surface-card);
+  }
+
+  .admin-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: #f7f7f8;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .admin-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.625rem 1rem;
+  }
+
+  .admin-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #52525b;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(a:any-link, button, input, select, textarea):focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
