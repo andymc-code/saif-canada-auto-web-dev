@@ -14,16 +14,24 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Dealership Entity & NAP */}
           <div className="space-y-5">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-8 w-1 bg-[#C4161C]" />
-              <div className="leading-none">
-                <p className="font-display text-base font-extrabold uppercase tracking-[0.06em] text-white">
-                  {DEALERSHIP_CONFIG.brandName}
-                </p>
-                <p className="mt-1 text-xs text-zinc-400">
-                  {DEALERSHIP_CONFIG.legalName}
-                </p>
-              </div>
+            <div className="space-y-2">
+              <Link
+                href="/"
+                aria-label={`${DEALERSHIP_CONFIG.brandName} — Home`}
+                className="inline-block transition-opacity duration-200 hover:opacity-90"
+              >
+                <img
+                  src={DEALERSHIP_CONFIG.logoHorizontalDarkPath}
+                  alt={DEALERSHIP_CONFIG.brandName}
+                  width={861}
+                  height={256}
+                  loading="lazy"
+                  className="h-12 w-auto"
+                />
+              </Link>
+              <p className="text-xs text-zinc-400">
+                {DEALERSHIP_CONFIG.legalName}
+              </p>
             </div>
 
             <address className="not-italic space-y-3 text-sm text-zinc-300">

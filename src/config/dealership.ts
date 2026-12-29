@@ -100,7 +100,11 @@ export const DEALERSHIP_CONFIG = {
   currency: 'CAD' as const,
   locale: 'en-CA' as const,
   priceRange: '$$-$$$',
-  logoPath: '/brand-mark.svg',
+  logoPath: '/images/logo.png',
+  logoDarkPath: '/images/logo-dark.png',
+  logoHorizontalPath: '/images/logo-horizontal.png',
+  logoHorizontalDarkPath: '/images/logo-horizontal-dark.png',
+  logoMarkPath: '/images/logo-mark.png',
   heroImagePath: '/images/hero-showroom.jpg',
 } as const;
 

@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { Eye, EyeOff, Lock, ShieldAlert } from 'lucide-react';
+import { DEALERSHIP_CONFIG } from '@/config/dealership';
 import { getFirebaseClientServices } from '@/lib/firebase/client';
 
 interface AdminLoginFormProps {
@@ -94,11 +95,19 @@ export function AdminLoginForm({
       className="space-y-5 rounded-2xl border border-slate-200 bg-white p-7 shadow-sm"
       noValidate
     >
-      <div className="space-y-1">
-        <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#0A0A0A] text-white">
-          <Lock className="h-5 w-5" aria-hidden="true" />
-        </div>
-        <h1 className="pt-2 font-display text-2xl font-bold text-slate-950">
+      <div className="flex flex-col items-center space-y-2 text-center">
+        <img
+          src={DEALERSHIP_CONFIG.logoPath}
+          alt={DEALERSHIP_CONFIG.brandName}
+          width={800}
+          height={872}
+          className="h-24 w-auto"
+        />
+        <p className="inline-flex items-center gap-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C4161C]">
+          <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Authorized Staff Access</span>
+        </p>
+        <h1 className="font-display text-2xl font-bold text-slate-950">
           Dealership Admin Sign In
         </h1>
         <p className="text-sm text-slate-600">

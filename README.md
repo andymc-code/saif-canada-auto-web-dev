@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/images/logo.png" alt="Saif Canada Auto" width="220" />
+</p>
+
 # Saif Canada Auto — Automotive Dealership Platform
 
 Production-ready, AI-indexable automotive dealership website and protected admin panel built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **Firebase** (`Firestore`, `Firebase Auth`, `Firebase Storage`) for **Saif Canada Auto (Saif Canada Auto Sales Ltd.)** in Surrey, BC.

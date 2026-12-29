@@ -4,6 +4,13 @@ import { DEALERSHIP_CONFIG } from '@/config/dealership';
 export default function NotFoundPage() {
   return (
     <div className="mx-auto flex max-w-xl flex-col items-center px-4 py-24 text-center">
+      <img
+        src={DEALERSHIP_CONFIG.logoPath}
+        alt={DEALERSHIP_CONFIG.brandName}
+        width={800}
+        height={872}
+        className="mb-6 h-24 w-auto"
+      />
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C4161C]">
         404 — Page Not Found
       </p>

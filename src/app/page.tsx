@@ -252,19 +252,32 @@ export default async function HomePage() {
         className="border-y border-[#E5E7EB] bg-[#F7F7F8] py-16 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C4161C]">
-              The Saif Canada Auto Standard
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.02em] text-[#0A0A0A] sm:text-4xl">
-              Transparent Buying Across British Columbia
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#52525B]">
-              {DEALERSHIP_CONFIG.legalName} combines straightforward pricing,
-              documented vehicle histories, and attentive personal service for
-              drivers across Surrey, Delta, Langley, Richmond, Burnaby, and
-              Vancouver.
-            </p>
+          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C4161C]">
+                The Saif Canada Auto Standard
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.02em] text-[#0A0A0A] sm:text-4xl">
+                Transparent Buying Across British Columbia
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#52525B]">
+                {DEALERSHIP_CONFIG.legalName} combines straightforward pricing,
+                documented vehicle histories, and attentive personal service for
+                drivers across Surrey, Delta, Langley, Richmond, Burnaby, and
+                Vancouver.
+              </p>
+            </div>
+
+            <div className="shrink-0">
+              <img
+                src={DEALERSHIP_CONFIG.logoPath}
+                alt={`${DEALERSHIP_CONFIG.brandName} official logo`}
+                width={800}
+                height={872}
+                loading="lazy"
+                className="h-28 w-auto sm:h-32"
+              />
+            </div>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">

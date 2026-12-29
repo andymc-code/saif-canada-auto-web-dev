@@ -13,7 +13,7 @@ import {
   Search,
   Trash2,
 } from 'lucide-react';
-import { formatCAD, formatKm } from '@/config/dealership';
+import { DEALERSHIP_CONFIG, formatCAD, formatKm } from '@/config/dealership';
 import { getFirebaseClientServices } from '@/lib/firebase/client';
 import { getVehicleDisplayTitle } from '@/lib/vehicles/slug';
 import {
@@ -169,16 +169,25 @@ export function AdminInventoryDashboard({
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
       {/* Header & Actions */}
       <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C4161C]">
-            Saif Canada Auto • Inventory Management
-          </p>
-          <h1 className="mt-1 font-display text-3xl font-bold text-slate-950">
-            Dealership Admin Portal
-          </h1>
-          <p className="mt-1 text-xs text-slate-600">
-            Signed in as <span className="font-semibold text-slate-900">{adminEmail}</span>
-          </p>
+        <div className="flex items-center gap-4">
+          <img
+            src={DEALERSHIP_CONFIG.logoMarkPath}
+            alt={DEALERSHIP_CONFIG.brandName}
+            width={512}
+            height={512}
+            className="h-12 w-12 shrink-0 object-contain"
+          />
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C4161C]">
+              Saif Canada Auto • Inventory Management
+            </p>
+            <h1 className="mt-1 font-display text-3xl font-bold text-slate-950">
+              Dealership Admin Portal
+            </h1>
+            <p className="mt-1 text-xs text-slate-600">
+              Signed in as <span className="font-semibold text-slate-900">{adminEmail}</span>
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
