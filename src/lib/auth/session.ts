@@ -38,10 +38,6 @@ async function isAuthorizedDealerAdmin(decoded: DecodedIdToken): Promise<boolean
   const email = decoded.email?.toLowerCase();
   const allowedEmails = getAllowedAdminEmails();
   if (email && allowedEmails.has(email)) {
-    // In production, require verified email if relying on email allowlist
-    if (!isEmulatorMode() && decoded.email_verified === false) {
-      return false;
-    }
     return true;
   }
 
