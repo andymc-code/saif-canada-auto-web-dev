@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -45,22 +46,24 @@ export default async function HomePage() {
     <div className="bg-white">
       {/* 1. Full-Bleed Showroom Hero (~68vh–74vh) */}
       <section className="relative flex min-h-[66vh] items-center overflow-hidden bg-[#0A0A0A] lg:min-h-[72vh]">
-        <img
-          src="/images/hero-showroom.jpg"
-          alt="Saif Canada Auto luxury pre-owned vehicle showroom in Surrey, BC"
-          width={1600}
-          height={900}
+        <Image
+          src={DEALERSHIP_CONFIG.heroImagePath}
+          alt="2022 Chevrolet Corvette Stingray in the Saif Canada Auto showroom in Surrey, BC"
+          fill
+          priority
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          sizes="100vw"
+          quality={85}
+          className="object-cover object-[88%_center] md:object-right"
         />
         {/* Subtle Left & Bottom Editorial Legibility Vignette */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/80 via-[#0A0A0A]/35 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/85 via-[#0A0A0A]/60 to-[#0A0A0A]/35 md:from-[#0A0A0A]/80 md:via-[#0A0A0A]/35 md:to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/60 via-transparent to-[#0A0A0A]/15"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/65 via-[#0A0A0A]/20 to-[#0A0A0A]/45 md:from-[#0A0A0A]/60 md:via-transparent md:to-[#0A0A0A]/15"
         />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-24 pt-20 sm:px-6 lg:px-8 lg:pb-28 lg:pt-24">

@@ -38,10 +38,10 @@ export const metadata: Metadata = {
     description: DEALERSHIP_CONFIG.description,
     images: [
       {
-        url: getAbsoluteUrl('/images/hero-showroom.jpg'),
-        width: 1600,
-        height: 900,
-        alt: `${DEALERSHIP_CONFIG.brandName} Showroom — Surrey, BC`,
+        url: getAbsoluteUrl(DEALERSHIP_CONFIG.heroImagePath),
+        width: 2688,
+        height: 1512,
+        alt: '2022 Chevrolet Corvette Stingray in the Saif Canada Auto showroom in Surrey, BC',
       },
     ],
   },
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${DEALERSHIP_CONFIG.brandName} | Surrey, BC`,
     description: DEALERSHIP_CONFIG.description,
-    images: [getAbsoluteUrl('/images/hero-showroom.jpg')],
+    images: [getAbsoluteUrl(DEALERSHIP_CONFIG.heroImagePath)],
   },
   robots: {
     index: true,

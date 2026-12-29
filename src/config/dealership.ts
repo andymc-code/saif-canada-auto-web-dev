@@ -105,7 +105,7 @@ export const DEALERSHIP_CONFIG = {
   logoHorizontalPath: '/images/logo-horizontal.png',
   logoHorizontalDarkPath: '/images/logo-horizontal-dark.png',
   logoMarkPath: '/images/logo-mark.png',
-  heroImagePath: '/images/hero-showroom.jpg',
+  heroImagePath: '/images/hero-corvette.jpg',
 } as const;
 
 export function getAbsoluteUrl(path = '/'): string {
