@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
+import { put } from '@vercel/blob';
 import { verifyAdminRequest } from '@/lib/auth/session';
 import { getAdminStorage } from '@/lib/firebase/admin';
 import { generateVehicleImageAlt } from '@/lib/vehicles/slug';
@@ -63,9 +64,31 @@ export async function POST(request: NextRequest) {
     const index = Math.max(0, Number(formData.get('index') || 0));
 
     const safeName = sanitizeFilename(file.name || 'photo.jpg');
-    const downloadToken = randomUUID();
     const storagePath = `vehicles/${stockFolder}/${Date.now()}-${safeName}`;
+    const alt = generateVehicleImageAlt({ year, make, model, trim }, index);
 
+    // Production Vercel Blob (zero-config global CDN, no Firebase Blaze plan required)
+    if (process.env.BLOB_READ_WRITE_TOKEN) {
+      const blob = await put(storagePath, file, {
+        access: 'public',
+        contentType: file.type,
+        addRandomSuffix: false,
+      });
+
+      return NextResponse.json(
+        {
+          url: blob.url,
+          storagePath: blob.pathname,
+          alt,
+          width: 1600,
+          height: 1000,
+        },
+        { status: 201 }
+      );
+    }
+
+    // Fallback: Firebase Storage (Local Emulator Suite or Firebase Blaze Storage)
+    const downloadToken = randomUUID();
     const buffer = Buffer.from(await file.arrayBuffer());
     const bucket = getAdminStorage().bucket();
     const storageFile = bucket.file(storagePath);
@@ -87,25 +110,20 @@ export async function POST(request: NextRequest) {
       ? `http://${emulatorHost}/v0/b/${bucket.name}/o/${encodedPath}?alt=media&token=${downloadToken}`
       : `https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodedPath}?alt=media&token=${downloadToken}`;
 
-    const alt = generateVehicleImageAlt(
-      { year, make, model, trim },
-      index
-    );
-
     return NextResponse.json(
       {
         url,
         storagePath,
         alt,
-        width: 1200,
-        height: 800,
+        width: 1600,
+        height: 1000,
       },
       { status: 201 }
     );
   } catch (error) {
     console.error('Admin image upload error:', error);
     return NextResponse.json(
-      { error: 'Failed to upload image to Firebase Storage.' },
+      { error: 'Failed to upload vehicle image.' },
       { status: 500 }
     );
   }

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { del } from '@vercel/blob';
 import { verifyAdminRequest } from '@/lib/auth/session';
 import { getAdminStorage } from '@/lib/firebase/admin';
 import {
@@ -124,16 +125,29 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
     return NextResponse.json({ error: 'Vehicle not found' }, { status: 404 });
   }
 
-  // Best-effort cleanup of uploaded Firebase Storage images
-  const storagePaths = deleted.images
+  // Best-effort cleanup of uploaded Vercel Blob or Firebase Storage images
+  const blobUrls = deleted.images
+    .map((img) => img.url)
+    .filter((u) => u.includes('.blob.vercel-storage.com'));
+
+  if (blobUrls.length > 0 && process.env.BLOB_READ_WRITE_TOKEN) {
+    try {
+      await del(blobUrls);
+    } catch (error) {
+      console.warn('Vercel Blob cleanup warning after vehicle deletion:', error);
+    }
+  }
+
+  const firebasePaths = deleted.images
+    .filter((img) => !img.url.includes('.blob.vercel-storage.com'))
     .map((img) => img.storagePath)
     .filter((p): p is string => Boolean(p));
 
-  if (storagePaths.length > 0) {
+  if (firebasePaths.length > 0) {
     try {
       const bucket = getAdminStorage().bucket();
       await Promise.allSettled(
-        storagePaths.map((path) => bucket.file(path).delete({ ignoreNotFound: true }))
+        firebasePaths.map((path) => bucket.file(path).delete({ ignoreNotFound: true }))
       );
     } catch (error) {
       console.warn('Storage cleanup warning after vehicle deletion:', error);
