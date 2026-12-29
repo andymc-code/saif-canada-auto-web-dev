@@ -24,33 +24,48 @@ export default function ContactPage() {
   ]);
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#070708] text-white">
       <JsonLd id="contact-breadcrumb-jsonld" data={breadcrumbSchema} />
 
-      {/* Architectural Page Header Band */}
-      <div className="border-b border-[#E5E7EB] bg-[#F7F7F8]">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="text-xs text-[#52525B]">
+      {/* Fixed Parallax Contact Header Banner with Smooth Bottom Fade */}
+      <div
+        className="parallax-surface relative overflow-hidden bg-[#0A0A0A] bg-cover bg-center bg-scroll pb-24 pt-12 sm:pb-28 sm:pt-16 md:bg-fixed"
+        style={{
+          backgroundImage: "url('/images/backgrounds/luxury-spot-bg.png')",
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-black/65"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070708] via-[#070708]/50 to-black/50"
+        />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <nav aria-label="Breadcrumb" className="text-xs text-zinc-300">
             <ol className="flex items-center gap-2">
               <li>
-                <Link href="/" className="hover:text-[#0A0A0A]">
+                <Link href="/" className="transition-colors hover:text-white">
                   Home
                 </Link>
               </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="font-semibold text-[#0A0A0A]">
+              <li aria-hidden="true" className="text-zinc-500">/</li>
+              <li aria-current="page" className="font-semibold text-white">
                 Contact &amp; Hours
               </li>
             </ol>
           </nav>
 
-          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#C4161C]">
-            Surrey, British Columbia
+          <p className="mt-5 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#E01A22]">
+            <span aria-hidden="true" className="h-0.5 w-7 bg-[#C4161C]" />
+            <span>Surrey, British Columbia</span>
           </p>
-          <h1 className="mt-1.5 font-display text-3xl font-bold tracking-[-0.02em] text-[#0A0A0A] sm:text-4xl">
+          <h1 className="mt-2 font-display text-3xl font-bold tracking-[-0.02em] text-white sm:text-5xl">
             Contact {DEALERSHIP_CONFIG.brandName}
           </h1>
-          <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#52525B]">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-200">
             Visit our showroom on Industrial Rd in Surrey, request a CarFax
             Canada report, or arrange a weekday test drive or private Sunday
             appointment.
@@ -58,13 +73,13 @@ export default function ContactPage() {
         </div>
       </div>
 
-      {/* Main Architectural 2-Column Content */}
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      {/* Main Architectural 2-Column Content Sliding Over Parallax Fade */}
+      <div className="relative z-10 mx-auto -mt-14 max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left: Embedded Google Maps + Location & Tabular Hours Card */}
           <div className="space-y-6 lg:col-span-6">
-            <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xs">
-              <div className="h-72 bg-zinc-100">
+            <div className="overflow-hidden rounded-xl border border-white/10 bg-[#121215] shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+              <div className="h-72 bg-[#18181B]">
                 <iframe
                   title="Saif Canada Auto location at 12361 Industrial Rd, Surrey, BC"
                   src="https://maps.google.com/maps?q=12361+Industrial+Rd,+Surrey,+BC+V3V+3S4,+Canada&t=&z=15&ie=UTF8&iwloc=&output=embed"
@@ -75,24 +90,24 @@ export default function ContactPage() {
               </div>
 
               <div className="space-y-6 p-6">
-                <address className="not-italic space-y-4 text-sm text-[#18181B]">
+                <address className="not-italic space-y-4 text-sm text-zinc-200">
                   <div className="flex items-start gap-3">
                     <MapPin
-                      className="mt-0.5 h-5 w-5 text-[#C4161C] shrink-0"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-[#C4161C]"
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="font-semibold text-[#0A0A0A]">
+                      <p className="font-semibold text-white">
                         {DEALERSHIP_CONFIG.legalName}
                       </p>
-                      <p className="text-[#52525B]">
+                      <p className="text-[#A1A1AA]">
                         {DEALERSHIP_CONFIG.address.fullAddress}
                       </p>
                       <a
                         href={DEALERSHIP_CONFIG.address.googleMapsQueryUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.08em] text-[#C4161C] hover:text-[#9E1116]"
+                        className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.08em] text-[#E01A22] transition-colors hover:text-white"
                       >
                         <span>Open in Google Maps</span>
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -102,12 +117,12 @@ export default function ContactPage() {
 
                   <div className="flex items-center gap-3">
                     <Phone
-                      className="h-5 w-5 text-[#C4161C] shrink-0"
+                      className="h-5 w-5 shrink-0 text-[#C4161C]"
                       aria-hidden="true"
                     />
                     <a
                       href={DEALERSHIP_CONFIG.phone.href}
-                      className="font-semibold text-[#0A0A0A] hover:text-[#C4161C] tabular-nums"
+                      className="font-semibold text-white transition-colors hover:text-[#E01A22] tabular-nums"
                     >
                       {DEALERSHIP_CONFIG.phone.display}
                     </a>
@@ -115,37 +130,37 @@ export default function ContactPage() {
 
                   <div className="flex items-center gap-3">
                     <Mail
-                      className="h-5 w-5 text-[#C4161C] shrink-0"
+                      className="h-5 w-5 shrink-0 text-[#C4161C]"
                       aria-hidden="true"
                     />
                     <a
                       href={`mailto:${DEALERSHIP_CONFIG.email}`}
-                      className="font-medium text-[#18181B] hover:text-[#C4161C]"
+                      className="font-medium text-zinc-200 transition-colors hover:text-[#E01A22]"
                     >
                       {DEALERSHIP_CONFIG.email}
                     </a>
                   </div>
                 </address>
 
-                <div className="border-t border-zinc-200 pt-5">
-                  <h2 className="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#0A0A0A]">
+                <div className="border-t border-white/10 pt-5">
+                  <h2 className="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.12em] text-white">
                     <Clock className="h-4 w-4 text-[#C4161C]" aria-hidden="true" />
                     <span>Showroom Hours</span>
                   </h2>
-                  <dl className="mt-3 divide-y divide-zinc-100 text-sm tabular-nums">
+                  <dl className="mt-3 divide-y divide-white/10 text-sm tabular-nums">
                     {DEALERSHIP_CONFIG.hours.map((entry) => (
                       <div
                         key={entry.label}
                         className="flex items-center justify-between py-2.5"
                       >
-                        <dt className="text-[#52525B]">{entry.label}</dt>
+                        <dt className="text-[#A1A1AA]">{entry.label}</dt>
                         <dd
                           className={
                             entry.status === 'closed'
-                              ? 'font-semibold text-zinc-400'
+                              ? 'font-semibold text-zinc-500'
                               : entry.status === 'appointment'
-                                ? 'font-semibold text-[#C4161C]'
-                                : 'font-semibold text-[#0A0A0A]'
+                                ? 'font-semibold text-[#E01A22]'
+                                : 'font-semibold text-white'
                           }
                         >
                           {entry.hoursDisplay}
@@ -157,8 +172,8 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="space-y-2 rounded-xl border border-zinc-200 bg-[#F7F7F8] p-5 text-xs text-[#52525B]">
-              <p className="flex items-center gap-2 font-semibold text-[#0A0A0A]">
+            <div className="space-y-2 rounded-xl border border-white/10 bg-[#121215] p-5 text-xs text-[#A1A1AA]">
+              <p className="flex items-center gap-2 font-semibold text-white">
                 <ShieldCheck className="h-4 w-4 text-[#C4161C]" aria-hidden="true" />
                 <span>
                   {DEALERSHIP_CONFIG.bcCompliance.dealerLicenseLabel}:{' '}

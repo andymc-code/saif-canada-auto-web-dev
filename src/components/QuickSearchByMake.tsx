@@ -135,7 +135,7 @@ export function QuickSearchByMake({
               ? `${item.name} — ${count} Available`
               : `Browse ${item.name}`
           }
-          className="group relative flex h-24 w-36 items-center justify-center rounded-xl border border-transparent bg-transparent px-4 py-3 transition-all duration-200 hover:border-[#E5E7EB] hover:bg-white hover:shadow-sm focus-visible:border-[#C4161C] focus-visible:bg-white sm:h-24 sm:w-40"
+          className="group relative flex h-24 w-36 items-center justify-center rounded-xl border border-transparent bg-transparent px-4 py-3 transition-all duration-200 hover:border-white/15 hover:bg-white/[0.04] hover:shadow-[0_10px_28px_rgba(0,0,0,0.45)] focus-visible:border-[#C4161C] focus-visible:bg-white/[0.05] sm:h-24 sm:w-40"
         >
           {/* Subtle Live In-Stock Indicator Dot + Hover Count Tooltip */}
           {count > 0 && (
@@ -146,7 +146,7 @@ export function QuickSearchByMake({
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-[#0A0A0A] px-2 py-0.5 text-[10px] font-semibold tracking-wide text-white opacity-0 shadow-xs transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 tabular-nums"
+                className="pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-[#C4161C] px-2 py-0.5 text-[10px] font-semibold tracking-wide text-white opacity-0 shadow-sm transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 tabular-nums"
               >
                 {count} Available
               </span>
@@ -162,7 +162,7 @@ export function QuickSearchByMake({
               loading="lazy"
               decoding="async"
               draggable={false}
-              className="max-h-full max-w-full object-contain motion-safe:transition-all motion-safe:duration-200 motion-safe:group-hover:scale-105 group-hover:drop-shadow-[0_4px_10px_rgba(10,10,10,0.12)]"
+              className={`max-h-full max-w-full object-contain motion-safe:transition-all motion-safe:duration-200 motion-safe:group-hover:scale-105 ${item.darkClassName ?? ''}`}
             />
           </span>
         </Link>
@@ -173,14 +173,14 @@ export function QuickSearchByMake({
   return (
     <section
       aria-labelledby={headingId}
-      className="border-b border-[#E5E7EB] bg-[#F7F7F8] py-10 sm:py-12"
+      className="border-y border-white/10 bg-[#0F0F12] py-10 sm:py-12"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Centered Bold Showroom Heading + Accessible Pause Control */}
         <div className="relative flex items-center justify-center">
           <h2
             id={headingId}
-            className="text-center font-display text-lg font-extrabold uppercase tracking-tight text-[#0A0A0A] sm:text-xl"
+            className="text-center font-display text-lg font-extrabold uppercase tracking-tight text-white sm:text-xl"
           >
             Quick Search by <span className="text-[#C4161C]">Make</span>
           </h2>
@@ -194,7 +194,7 @@ export function QuickSearchByMake({
                   ? 'Play automatic brand logo scrolling'
                   : 'Pause automatic brand logo scrolling'
               }
-              className="absolute right-0 inline-flex min-h-8 min-w-8 items-center gap-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#52525B] transition-colors hover:border-zinc-300 hover:text-[#0A0A0A]"
+              className="absolute right-0 inline-flex min-h-8 min-w-8 items-center gap-1 rounded-md border border-white/15 bg-[#18181B] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#A1A1AA] transition-colors hover:border-white/30 hover:text-white"
             >
               {userPaused ? (
                 <>
@@ -232,11 +232,11 @@ export function QuickSearchByMake({
           {/* Left / Right Subtle Edge Fade Gradients */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#F7F7F8] via-[#F7F7F8]/80 to-transparent sm:w-16"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#0F0F12] via-[#0F0F12]/80 to-transparent sm:w-16"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#F7F7F8] via-[#F7F7F8]/80 to-transparent sm:w-16"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#0F0F12] via-[#0F0F12]/80 to-transparent sm:w-16"
           />
 
           {/* Minimal Desktop Left / Right Nudge Chevron Controls */}
@@ -244,7 +244,7 @@ export function QuickSearchByMake({
             type="button"
             onClick={() => handleNudge('prev')}
             aria-label="Scroll vehicle makes left"
-            className="hidden md:inline-flex absolute left-1 top-1/2 z-20 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#E5E7EB] bg-white/95 text-[#0A0A0A] shadow-xs backdrop-blur-xs transition-colors hover:border-[#C4161C] hover:text-[#C4161C]"
+            className="hidden md:inline-flex absolute left-1 top-1/2 z-20 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#18181B]/95 text-white shadow-md backdrop-blur-xs transition-colors hover:border-[#C4161C] hover:bg-[#C4161C]"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -253,7 +253,7 @@ export function QuickSearchByMake({
             type="button"
             onClick={() => handleNudge('next')}
             aria-label="Scroll vehicle makes right"
-            className="hidden md:inline-flex absolute right-1 top-1/2 z-20 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#E5E7EB] bg-white/95 text-[#0A0A0A] shadow-xs backdrop-blur-xs transition-colors hover:border-[#C4161C] hover:text-[#C4161C]"
+            className="hidden md:inline-flex absolute right-1 top-1/2 z-20 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#18181B]/95 text-white shadow-md backdrop-blur-xs transition-colors hover:border-[#C4161C] hover:bg-[#C4161C]"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>

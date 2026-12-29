@@ -9,7 +9,7 @@ export function SiteFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="mt-20 border-t border-zinc-800 bg-[#0A0A0A] text-zinc-300">
+    <footer className="border-t border-white/10 bg-[#050506] text-zinc-300">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Dealership Entity & NAP */}
@@ -86,14 +86,16 @@ export function SiteFooter() {
               {DEALERSHIP_CONFIG.hours.map((entry) => (
                 <div
                   key={entry.label}
-                  className="flex items-center justify-between gap-4 border-b border-zinc-800/90 pb-2.5"
+                  className="flex items-center justify-between gap-4 border-b border-white/10 pb-2.5"
                 >
-                  <dt className="text-zinc-400">{entry.label}</dt>
+                  <dt className="text-[#A1A1AA]">{entry.label}</dt>
                   <dd
                     className={
                       entry.status === 'closed'
                         ? 'font-medium text-zinc-500'
-                        : 'font-medium text-white'
+                        : entry.status === 'appointment'
+                          ? 'font-medium text-[#E01A22]'
+                          : 'font-medium text-white'
                     }
                   >
                     {entry.hoursDisplay}
@@ -116,7 +118,7 @@ export function SiteFooter() {
               {DEALERSHIP_CONFIG.serviceAreas.map((area) => (
                 <li
                   key={area}
-                  className="rounded border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-zinc-300"
+                  className="rounded border border-white/10 bg-[#121215] px-2.5 py-1 text-zinc-300"
                 >
                   {area}
                 </li>
@@ -171,7 +173,7 @@ export function SiteFooter() {
                     XML Sitemap
                   </Link>
                 </li>
-                <li className="pt-2.5 border-t border-zinc-800/90">
+                <li className="border-t border-white/10 pt-2.5">
                   <Link
                     href="/admin"
                     prefetch={false}
@@ -186,10 +188,10 @@ export function SiteFooter() {
         </div>
 
         {/* BC VSA Compliance & Pricing Disclosure Bar */}
-        <div className="mt-14 rounded-lg border border-zinc-800 bg-[#141416] p-5">
+        <div className="mt-14 rounded-lg border border-white/10 bg-[#121215] p-5">
           <div className="flex items-start gap-3">
             <ShieldCheck
-              className="mt-0.5 h-5 w-5 text-[#C4161C] shrink-0"
+              className="mt-0.5 h-5 w-5 shrink-0 text-[#C4161C]"
               aria-hidden="true"
             />
             <div className="space-y-1 text-xs leading-relaxed text-zinc-300">
@@ -201,16 +203,16 @@ export function SiteFooter() {
                 • Regulated by the {DEALERSHIP_CONFIG.bcCompliance.regulator}
               </p>
               <p>{DEALERSHIP_CONFIG.bcCompliance.pricingDisclosure}</p>
-              <p className="text-zinc-400">
+              <p className="text-[#A1A1AA]">
                 {DEALERSHIP_CONFIG.bcCompliance.carfaxNote}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-zinc-800/90 pt-6 text-xs text-zinc-500 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-zinc-500 sm:flex-row">
           <p>
-            © {currentYear} {DEALERSHIP_CONFIG.legalName}. All rights reserved.
+            © {currentYear} {DEALERSHIP_CONFIG.legalName} All rights reserved.
           </p>
           <p>Surrey, British Columbia, Canada</p>
         </div>

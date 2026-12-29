@@ -22,5 +22,9 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="bg-[#F7F7F8] min-h-[calc(100vh-140px)]">{children}</div>;
+  return (
+    <div className="admin-surface bg-[#F7F7F8] text-[#0A0A0A] min-h-[calc(100vh-140px)]">
+      {children}
+    </div>
+  );
 }

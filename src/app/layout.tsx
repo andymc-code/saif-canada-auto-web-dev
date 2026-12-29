@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import { DEALERSHIP_CONFIG, getAbsoluteUrl } from '@/config/dealership';
 import { buildAutoDealerJsonLd } from '@/lib/seo/schema';
@@ -18,6 +18,11 @@ const plusJakarta = Plus_Jakarta_Sans({
   variable: '--font-display',
   display: 'swap',
 });
+
+export const viewport: Viewport = {
+  colorScheme: 'dark',
+  themeColor: '#070708',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(DEALERSHIP_CONFIG.domain),
@@ -76,7 +81,7 @@ export default function RootLayout({
       lang="en-CA"
       className={`${inter.variable} ${plusJakarta.variable}`}
     >
-      <body className="flex min-h-screen flex-col bg-white text-[#0A0A0A]">
+      <body className="flex min-h-screen flex-col bg-[#070708] text-white">
         <JsonLd id="autodealer-jsonld" data={autoDealerSchema} />
         <SiteHeader />
         <main id="main-content" tabIndex={-1} className="flex-1 outline-none">

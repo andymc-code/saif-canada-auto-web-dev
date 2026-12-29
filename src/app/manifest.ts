@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: DEALERSHIP_CONFIG.tagline,
     start_url: '/',
     display: 'standalone',
-    background_color: '#FFFFFF',
-    theme_color: '#0A0A0A',
+    background_color: '#070708',
+    theme_color: '#070708',
     icons: [
       {
         src: '/images/icon-192.png',

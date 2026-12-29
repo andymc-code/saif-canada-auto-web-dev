@@ -124,16 +124,16 @@ export const STATUS_META: Record<
   InStock: {
     label: 'In Stock',
     schemaUrl: 'https://schema.org/InStock',
-    badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+    badgeClass: 'bg-emerald-950/90 text-emerald-200 border-emerald-500/40',
   },
   Pending: {
     label: 'Sale Pending',
     schemaUrl: 'https://schema.org/LimitedAvailability',
-    badgeClass: 'bg-[#0A0A0A]/90 text-white border-zinc-700',
+    badgeClass: 'bg-zinc-900/95 text-amber-200 border-amber-400/40',
   },
   SoldOut: {
     label: 'Sold',
     schemaUrl: 'https://schema.org/SoldOut',
-    badgeClass: 'bg-[#C4161C] text-white border-[#9E1116]',
+    badgeClass: 'bg-[#C4161C] text-white border-[#E01A22]',
   },
 };

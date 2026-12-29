@@ -146,30 +146,33 @@ export default async function VehicleDetailPage({ params }: VdpPageProps) {
     ];
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#070708] text-white">
       {/* Zero-error dynamic Schema.org/Vehicle + BreadcrumbList JSON-LD */}
       <JsonLd id="vehicle-jsonld" data={vehicleSchema} />
       <JsonLd id="vdp-breadcrumb-jsonld" data={breadcrumbSchema} />
 
-      {/* Top Architectural Header Strip */}
-      <div className="border-b border-[#E5E7EB] bg-[#F7F7F8]">
+      {/* Top Architectural Dark Header Strip */}
+      <div className="border-b border-white/10 bg-[#0F0F12]">
         <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#52525B]">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#A1A1AA]">
             <nav aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
-                  <Link href="/" className="hover:text-[#0A0A0A]">
+                  <Link href="/" className="transition-colors hover:text-white">
                     Home
                   </Link>
                 </li>
-                <li aria-hidden="true">/</li>
+                <li aria-hidden="true" className="text-zinc-600">/</li>
                 <li>
-                  <Link href="/inventory" className="hover:text-[#0A0A0A]">
+                  <Link
+                    href="/inventory"
+                    className="transition-colors hover:text-white"
+                  >
                     Inventory
                   </Link>
                 </li>
-                <li aria-hidden="true">/</li>
-                <li aria-current="page" className="font-semibold text-[#0A0A0A]">
+                <li aria-hidden="true" className="text-zinc-600">/</li>
+                <li aria-current="page" className="font-semibold text-white">
                   {title}
                 </li>
               </ol>
@@ -177,7 +180,7 @@ export default async function VehicleDetailPage({ params }: VdpPageProps) {
 
             <Link
               href="/inventory"
-              className="inline-flex items-center gap-1.5 font-semibold text-[#18181B] hover:text-[#C4161C] transition-colors"
+              className="inline-flex items-center gap-1.5 font-semibold text-zinc-200 transition-colors hover:text-[#E01A22]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Back to Inventory</span>
@@ -193,26 +196,26 @@ export default async function VehicleDetailPage({ params }: VdpPageProps) {
                 >
                   {statusInfo.label}
                 </span>
-                <span className="inline-flex items-center gap-1 font-mono text-xs text-[#52525B]">
-                  <Hash className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 font-mono text-xs text-[#A1A1AA]">
+                  <Hash className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />
                   <span>Stock #{vehicle.stockNumber}</span>
                 </span>
-                <span className="text-zinc-300" aria-hidden="true">•</span>
-                <span className="font-mono text-xs text-[#52525B]">
+                <span className="text-zinc-600" aria-hidden="true">•</span>
+                <span className="font-mono text-xs text-[#A1A1AA]">
                   VIN: {vehicle.vin}
                 </span>
               </div>
-              <h1 className="font-display text-3xl font-bold tracking-[-0.02em] text-[#0A0A0A] sm:text-4xl">
+              <h1 className="font-display text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl">
                 {title}
               </h1>
             </div>
 
             <div className="lg:text-right">
-              <p className="font-display text-3xl font-bold tracking-[-0.02em] text-[#0A0A0A] tabular-nums sm:text-4xl">
+              <p className="font-display text-3xl font-bold tracking-[-0.02em] text-white tabular-nums sm:text-4xl">
                 {formatCAD(vehicle.price)}{' '}
-                <span className="text-sm font-semibold text-[#52525B]">CAD</span>
+                <span className="text-sm font-semibold text-[#A1A1AA]">CAD</span>
               </p>
-              <p className="mt-1 text-xs text-[#52525B]">
+              <p className="mt-1 text-xs text-[#A1A1AA]">
                 {DEALERSHIP_CONFIG.bcCompliance.pricingDisclosure}
               </p>
             </div>
@@ -221,69 +224,69 @@ export default async function VehicleDetailPage({ params }: VdpPageProps) {
       </div>
 
       {/* Main VDP Grid */}
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Column: Gallery, Highlights, Full Specs, Overview, BC Compliance */}
           <div className="space-y-8 lg:col-span-8">
             <VehicleGallery images={vehicle.images} vehicleTitle={title} />
 
             {/* At-a-Glance Architectural Strip */}
-            <div className="grid grid-cols-2 divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 bg-[#F7F7F8] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+            <div className="grid grid-cols-2 divide-y divide-white/10 overflow-hidden rounded-xl border border-white/10 bg-[#121215] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
               <div className="p-4">
-                <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#52525B]">
+                <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#A1A1AA]">
                   <Gauge className="h-3.5 w-3.5 text-[#C4161C]" aria-hidden="true" />
                   <span>Odometer</span>
                 </p>
-                <p className="mt-1.5 font-display text-base font-bold text-[#0A0A0A] tabular-nums">
+                <p className="mt-1.5 font-display text-base font-bold text-white tabular-nums">
                   {formatKm(vehicle.mileage)}
                 </p>
               </div>
 
               <div className="p-4">
-                <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#52525B]">
+                <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#A1A1AA]">
                   <Cog className="h-3.5 w-3.5 text-[#C4161C]" aria-hidden="true" />
                   <span>Drivetrain</span>
                 </p>
-                <p className="mt-1.5 font-display text-base font-bold text-[#0A0A0A]">
+                <p className="mt-1.5 font-display text-base font-bold text-white">
                   {vehicle.drivetrain}
                 </p>
               </div>
 
               <div className="p-4">
-                <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#52525B]">
+                <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#A1A1AA]">
                   <Fuel className="h-3.5 w-3.5 text-[#C4161C]" aria-hidden="true" />
                   <span>Fuel Type</span>
                 </p>
-                <p className="mt-1.5 font-display text-base font-bold text-[#0A0A0A]">
+                <p className="mt-1.5 font-display text-base font-bold text-white">
                   {vehicle.fuelType}
                 </p>
               </div>
 
               <div className="p-4">
-                <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#52525B]">
+                <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#A1A1AA]">
                   <CarFront className="h-3.5 w-3.5 text-[#C4161C]" aria-hidden="true" />
                   <span>Body Style</span>
                 </p>
-                <p className="mt-1.5 font-display text-base font-bold text-[#0A0A0A]">
+                <p className="mt-1.5 font-display text-base font-bold text-white">
                   {vehicle.bodyStyle}
                 </p>
               </div>
             </div>
 
             {/* Complete Vehicle Specifications */}
-            <section className="rounded-xl border border-zinc-200 bg-white p-6">
-              <h2 className="font-display text-xl font-bold text-[#0A0A0A]">
+            <section className="rounded-xl border border-white/10 bg-[#121215] p-6">
+              <h2 className="font-display text-xl font-bold text-white">
                 Vehicle Specifications
               </h2>
               <dl className="mt-5 grid grid-cols-1 gap-x-10 gap-y-3 sm:grid-cols-2">
                 {specRows.map((spec) => (
                   <div
                     key={spec.label}
-                    className="flex items-baseline justify-between gap-4 border-b border-zinc-100 pb-2.5 text-sm"
+                    className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-2.5 text-sm"
                   >
-                    <dt className="text-[#52525B]">{spec.label}</dt>
+                    <dt className="text-[#A1A1AA]">{spec.label}</dt>
                     <dd
-                      className={`text-right font-semibold text-[#0A0A0A] tabular-nums ${
+                      className={`text-right font-semibold text-white tabular-nums ${
                         spec.mono ? 'font-mono text-xs tracking-wide' : ''
                       }`}
                     >
@@ -295,26 +298,26 @@ export default async function VehicleDetailPage({ params }: VdpPageProps) {
             </section>
 
             {/* Dealer Overview & Features */}
-            <section className="space-y-6 rounded-xl border border-zinc-200 bg-white p-6">
+            <section className="space-y-6 rounded-xl border border-white/10 bg-[#121215] p-6">
               <div>
-                <h2 className="font-display text-xl font-bold text-[#0A0A0A]">
+                <h2 className="font-display text-xl font-bold text-white">
                   Dealer Overview — {title}
                 </h2>
-                <div className="mt-3 whitespace-pre-line text-sm leading-relaxed text-[#18181B]">
+                <div className="mt-3 whitespace-pre-line text-sm leading-relaxed text-zinc-300">
                   {vehicle.description}
                 </div>
               </div>
 
               {vehicle.features.length > 0 && (
-                <div className="border-t border-zinc-100 pt-6">
-                  <h3 className="font-display text-base font-bold text-[#0A0A0A]">
+                <div className="border-t border-white/10 pt-6">
+                  <h3 className="font-display text-base font-bold text-white">
                     Key Features &amp; Equipment
                   </h3>
-                  <ul className="mt-3.5 grid grid-cols-1 gap-2.5 text-sm text-[#18181B] sm:grid-cols-2">
+                  <ul className="mt-3.5 grid grid-cols-1 gap-2.5 text-sm text-zinc-200 sm:grid-cols-2">
                     {vehicle.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-2.5">
                         <CheckCircle2
-                          className="mt-0.5 h-4 w-4 text-[#C4161C] shrink-0"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#C4161C]"
                           aria-hidden="true"
                         />
                         <span>{feature}</span>
@@ -326,23 +329,23 @@ export default async function VehicleDetailPage({ params }: VdpPageProps) {
             </section>
 
             {/* BC VSA Compliance Panel */}
-            <section className="space-y-2.5 rounded-xl border border-zinc-200 bg-[#F7F7F8] p-6">
+            <section className="space-y-2.5 rounded-xl border border-white/10 bg-[#121215] p-6">
               <div className="flex items-center gap-2">
                 <ShieldCheck
                   className="h-5 w-5 text-[#C4161C]"
                   aria-hidden="true"
                 />
-                <h2 className="font-display text-base font-bold text-[#0A0A0A]">
+                <h2 className="font-display text-base font-bold text-white">
                   British Columbia VSA Dealer Disclosures
                 </h2>
               </div>
-              <p className="text-sm font-semibold text-[#0A0A0A]">
+              <p className="text-sm font-semibold text-white">
                 {DEALERSHIP_CONFIG.bcCompliance.pricingDisclosure}
               </p>
-              <p className="text-xs leading-relaxed text-[#52525B]">
+              <p className="text-xs leading-relaxed text-[#A1A1AA]">
                 Offered by {DEALERSHIP_CONFIG.legalName} (
                 {DEALERSHIP_CONFIG.bcCompliance.dealerLicenseLabel}:{' '}
-                <span className="font-mono font-semibold text-[#0A0A0A]">
+                <span className="font-mono font-semibold text-zinc-200">
                   {DEALER_LICENSE_NUMBER}
                 </span>
                 ) at {DEALERSHIP_CONFIG.address.fullAddress}. Serving{' '}
@@ -355,45 +358,45 @@ export default async function VehicleDetailPage({ params }: VdpPageProps) {
 
           {/* Right Sidebar: Pricing Card, CarFax Slot, Inquiry Form, NAP */}
           <aside className="space-y-6 lg:col-span-4">
-            <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xs">
-              <div className="border-t-4 border-t-[#C4161C] p-6 space-y-5">
+            <div className="overflow-hidden rounded-xl border border-white/10 bg-[#121215] shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+              <div className="space-y-5 border-t-4 border-t-[#C4161C] p-6">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#52525B]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A1A1AA]">
                     Saif Canada Auto Price
                   </p>
-                  <p className="mt-1 font-display text-4xl font-bold tracking-[-0.02em] text-[#0A0A0A] tabular-nums">
+                  <p className="mt-1 font-display text-4xl font-bold tracking-[-0.02em] text-white tabular-nums">
                     {formatCAD(vehicle.price)}{' '}
-                    <span className="text-sm font-semibold text-[#52525B]">
+                    <span className="text-sm font-semibold text-[#A1A1AA]">
                       CAD
                     </span>
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-[#52525B]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#A1A1AA]">
                     {DEALERSHIP_CONFIG.bcCompliance.pricingDisclosure}
                   </p>
-                  <p className="mt-3 border-t border-zinc-100 pt-3 font-mono text-[11px] text-[#52525B]">
+                  <p className="mt-3 border-t border-white/10 pt-3 font-mono text-[11px] text-[#A1A1AA]">
                     {DEALERSHIP_CONFIG.bcCompliance.dealerLicenseLabel}:{' '}
-                    <span className="font-semibold text-[#0A0A0A]">
+                    <span className="font-semibold text-zinc-200">
                       {DEALER_LICENSE_NUMBER}
                     </span>
                   </p>
                 </div>
 
                 {/* CarFax Report Slot */}
-                <div className="rounded-lg border border-zinc-200 bg-[#F7F7F8] p-4">
+                <div className="rounded-lg border border-white/10 bg-[#18181B] p-4">
                   <div className="flex items-start gap-3">
                     <FileCheck2
-                      className="mt-0.5 h-5 w-5 text-[#C4161C] shrink-0"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-[#C4161C]"
                       aria-hidden="true"
                     />
                     <div className="flex-1 space-y-2.5">
-                      <p className="text-sm font-bold text-[#0A0A0A]">
+                      <p className="text-sm font-bold text-white">
                         CarFax Canada Report
                       </p>
                       {vehicle.carfaxUrl ? (
                         <>
-                          <p className="text-xs text-[#52525B]">
+                          <p className="text-xs text-[#A1A1AA]">
                             Verified history report available for VIN{' '}
-                            <span className="font-mono text-[#0A0A0A]">
+                            <span className="font-mono text-zinc-200">
                               {vehicle.vin}
                             </span>
                             .
@@ -402,7 +405,7 @@ export default async function VehicleDetailPage({ params }: VdpPageProps) {
                             href={vehicle.carfaxUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-md border border-[#0A0A0A] bg-[#0A0A0A] px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#18181B]"
+                            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-md border border-white/25 bg-white/[0.06] px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:border-white hover:bg-white hover:text-[#070708]"
                           >
                             <span>View CarFax Report</span>
                             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -410,13 +413,13 @@ export default async function VehicleDetailPage({ params }: VdpPageProps) {
                         </>
                       ) : (
                         <>
-                          <p className="text-xs text-[#52525B]">
+                          <p className="text-xs text-[#A1A1AA]">
                             Request the CarFax Canada report for Stock #
                             {vehicle.stockNumber} from our team.
                           </p>
                           <a
                             href="#vehicle-inquiry"
-                            className="inline-flex min-h-10 w-full items-center justify-center rounded-md border border-zinc-300 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#0A0A0A] transition-colors hover:border-[#0A0A0A]"
+                            className="inline-flex min-h-10 w-full items-center justify-center rounded-md border border-white/20 bg-white/[0.04] px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:border-[#C4161C] hover:bg-[#C4161C]"
                           >
                             Request CarFax Report
                           </a>
@@ -428,19 +431,19 @@ export default async function VehicleDetailPage({ params }: VdpPageProps) {
 
                 <a
                   href={DEALERSHIP_CONFIG.phone.href}
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-[#C4161C] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#9E1116] tabular-nums"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-[#C4161C] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#E01A22] tabular-nums"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   <span>Call {DEALERSHIP_CONFIG.phone.display}</span>
                 </a>
 
-                <div className="grid grid-cols-2 gap-2 border-t border-zinc-100 pt-3.5 text-xs text-[#52525B]">
+                <div className="grid grid-cols-2 gap-2 border-t border-white/10 pt-3.5 text-xs text-[#A1A1AA]">
                   <div className="flex items-center gap-1.5">
-                    <Calendar className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
+                    <Calendar className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />
                     <span>Year: {vehicle.year}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Palette className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
+                    <Palette className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />
                     <span className="truncate">{vehicle.exteriorColor}</span>
                   </div>
                 </div>
@@ -459,23 +462,23 @@ export default async function VehicleDetailPage({ params }: VdpPageProps) {
             </div>
 
             {/* Dealership NAP Card */}
-            <div className="space-y-3 rounded-xl border border-zinc-200 bg-[#F7F7F8] p-6 text-sm">
-              <h2 className="font-display text-base font-bold text-[#0A0A0A]">
+            <div className="space-y-3 rounded-xl border border-white/10 bg-[#121215] p-6 text-sm">
+              <h2 className="font-display text-base font-bold text-white">
                 {DEALERSHIP_CONFIG.brandName}
               </h2>
-              <p className="text-xs text-[#52525B]">
+              <p className="text-xs text-[#A1A1AA]">
                 {DEALERSHIP_CONFIG.legalName}
               </p>
-              <p className="flex items-start gap-2 text-[#18181B]">
+              <p className="flex items-start gap-2 text-zinc-200">
                 <MapPin
-                  className="mt-0.5 h-4 w-4 text-[#C4161C] shrink-0"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#C4161C]"
                   aria-hidden="true"
                 />
                 <span>{DEALERSHIP_CONFIG.address.fullAddress}</span>
               </p>
-              <p className="flex items-start gap-2 text-[#18181B] tabular-nums">
+              <p className="flex items-start gap-2 text-zinc-200 tabular-nums">
                 <Clock
-                  className="mt-0.5 h-4 w-4 text-[#C4161C] shrink-0"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#C4161C]"
                   aria-hidden="true"
                 />
                 <span>{DEALERSHIP_CONFIG.hoursSummary}</span>
@@ -484,7 +487,7 @@ export default async function VehicleDetailPage({ params }: VdpPageProps) {
                 href={DEALERSHIP_CONFIG.address.googleMapsQueryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#C4161C] hover:text-[#9E1116]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#E01A22] transition-colors hover:text-white"
               >
                 <span>Open in Google Maps</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -495,19 +498,19 @@ export default async function VehicleDetailPage({ params }: VdpPageProps) {
 
         {/* Related Vehicles */}
         {relatedVehicles.length > 0 && (
-          <section className="mt-16 border-t border-[#E5E7EB] pt-12">
+          <section className="mt-16 border-t border-white/10 pt-12">
             <div className="flex items-end justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C4161C]">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E01A22]">
                   Continue Exploring
                 </p>
-                <h2 className="mt-1 font-display text-2xl font-bold text-[#0A0A0A]">
+                <h2 className="mt-1 font-display text-2xl font-bold text-white">
                   More In-Stock Vehicles in Surrey
                 </h2>
               </div>
               <Link
                 href="/inventory"
-                className="text-xs font-semibold uppercase tracking-[0.1em] text-[#0A0A0A] hover:text-[#C4161C]"
+                className="text-xs font-semibold uppercase tracking-[0.1em] text-zinc-200 transition-colors hover:text-[#E01A22]"
               >
                 View All Inventory →
               </Link>

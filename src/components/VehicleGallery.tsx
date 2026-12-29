@@ -91,7 +91,7 @@ export function VehicleGallery({ images, vehicleTitle }: VehicleGalleryProps) {
   return (
     <div className="space-y-3">
       {/* Main LCP Photo Container */}
-      <div className="relative overflow-hidden rounded-xl border border-zinc-200 bg-[#F4F4F5] aspect-[16/10]">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-[#0A0A0A]">
         <img
           src={current.url}
           alt={current.alt}
@@ -153,10 +153,10 @@ export function VehicleGallery({ images, vehicleTitle }: VehicleGalleryProps) {
                   onClick={() => setActiveIndex(idx)}
                   aria-current={isSelected ? 'true' : undefined}
                   aria-label={`Show photo ${idx + 1} of ${galleryImages.length}: ${img.alt}`}
-                  className={`relative block w-full overflow-hidden rounded-lg border-2 aspect-[16/10] transition-all ${
+                  className={`relative block aspect-[16/10] w-full overflow-hidden rounded-lg border-2 transition-all ${
                     isSelected
                       ? 'border-[#C4161C]'
-                      : 'border-zinc-200 opacity-75 hover:opacity-100'
+                      : 'border-white/15 opacity-70 hover:border-white/35 hover:opacity-100'
                   }`}
                 >
                   <img
@@ -182,7 +182,7 @@ export function VehicleGallery({ images, vehicleTitle }: VehicleGalleryProps) {
         {...({ closedby: 'any' } as Record<string, string>)}
         className="lightbox-dialog text-white"
       >
-        <div className="flex items-center justify-between gap-4 border-b border-zinc-800 px-5 py-3.5">
+        <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5">
           <h1 id={lightboxTitleId} className="font-display text-base font-semibold">
             {vehicleTitle} — Photo {activeIndex + 1} of {galleryImages.length}
           </h1>
