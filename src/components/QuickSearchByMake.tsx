@@ -3,8 +3,10 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { QUICK_SEARCH_MAKES, type QuickSearchMake } from '@/config/makes';
-import { BrandEmblem } from '@/components/BrandEmblems';
+import {
+  QUICK_SEARCH_MAKE_CATALOG,
+  type QuickSearchMakeItem,
+} from '@/config/makes';
 
 interface QuickSearchByMakeProps {
   /** Map of lowercase make name -> live InStock vehicle count from Firestore */
@@ -86,7 +88,10 @@ export function QuickSearchByMake({
     if (!scroller) return;
 
     const loopWidth = firstSetRef.current?.offsetWidth ?? 0;
-    const step = Math.min(360, Math.max(240, Math.round(scroller.clientWidth * 0.45)));
+    const step = Math.min(
+      380,
+      Math.max(260, Math.round(scroller.clientWidth * 0.45))
+    );
 
     // Pause auto-scroll briefly while smooth nudge settles
     nudgeResumeAtRef.current = performance.now() + 900;
@@ -107,17 +112,17 @@ export function QuickSearchByMake({
     });
   }
 
-  function renderBrandItem(make: QuickSearchMake, isDuplicate: boolean) {
-    const count = inStockCountsByMake[make.toLowerCase()] ?? 0;
-    const href = `/inventory?make=${encodeURIComponent(make)}`;
+  function renderBrandItem(item: QuickSearchMakeItem, isDuplicate: boolean) {
+    const count = inStockCountsByMake[item.name.toLowerCase()] ?? 0;
+    const href = `/inventory?make=${encodeURIComponent(item.name)}`;
     const ariaLabel =
       count > 0
-        ? `Browse ${count} used ${make} ${count === 1 ? 'vehicle' : 'vehicles'} in Surrey, BC`
-        : `Browse used ${make} vehicles in Surrey, BC`;
+        ? `Browse ${count} used ${item.name} ${count === 1 ? 'vehicle' : 'vehicles'} in Surrey, BC`
+        : `Browse used ${item.name} vehicles in Surrey, BC`;
 
     return (
       <li
-        key={isDuplicate ? `${make}-dup` : make}
+        key={isDuplicate ? `${item.slug}-dup` : item.slug}
         className="shrink-0"
         aria-hidden={isDuplicate ? true : undefined}
       >
@@ -125,8 +130,12 @@ export function QuickSearchByMake({
           href={href}
           tabIndex={isDuplicate ? -1 : undefined}
           aria-label={isDuplicate ? undefined : ariaLabel}
-          title={count > 0 ? `${make} — ${count} Available` : `Browse ${make}`}
-          className="group relative flex h-[98px] w-[132px] flex-col items-center justify-center rounded-lg border border-transparent bg-transparent px-3 py-2.5 text-[#52525B] transition-all duration-200 hover:border-[#E5E7EB] hover:bg-white hover:text-[#C4161C] hover:shadow-xs focus-visible:border-[#C4161C] focus-visible:bg-white focus-visible:text-[#C4161C] sm:w-[144px]"
+          title={
+            count > 0
+              ? `${item.name} — ${count} Available`
+              : `Browse ${item.name}`
+          }
+          className="group relative flex h-24 w-36 items-center justify-center rounded-xl border border-transparent bg-transparent px-4 py-3 transition-all duration-200 hover:border-[#E5E7EB] hover:bg-white hover:shadow-sm focus-visible:border-[#C4161C] focus-visible:bg-white sm:h-24 sm:w-40"
         >
           {/* Subtle Live In-Stock Indicator Dot + Hover Count Tooltip */}
           {count > 0 && (
@@ -144,14 +153,17 @@ export function QuickSearchByMake({
             </>
           )}
 
-          <BrandEmblem
-            make={make}
-            decorative={isDuplicate}
-            className="h-9 w-20 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-105"
-          />
-
-          <span className="mt-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#18181B] transition-colors group-hover:text-[#C4161C] truncate max-w-full">
-            {make}
+          <span className="flex h-14 w-28 items-center justify-center sm:h-16 sm:w-32">
+            <img
+              src={item.logoSrc}
+              alt={isDuplicate ? '' : `${item.name} logo`}
+              width={item.width}
+              height={item.height}
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              className="max-h-full max-w-full object-contain motion-safe:transition-all motion-safe:duration-200 motion-safe:group-hover:scale-105 group-hover:drop-shadow-[0_4px_10px_rgba(10,10,10,0.12)]"
+            />
           </span>
         </Link>
       </li>
@@ -170,8 +182,7 @@ export function QuickSearchByMake({
             id={headingId}
             className="text-center font-display text-lg font-extrabold uppercase tracking-tight text-[#0A0A0A] sm:text-xl"
           >
-            Quick Search by{' '}
-            <span className="text-[#C4161C]">Make</span>
+            Quick Search by <span className="text-[#C4161C]">Make</span>
           </h2>
 
           {!prefersReducedMotion && (
@@ -293,18 +304,22 @@ export function QuickSearchByMake({
             {/* Primary Semantic & Crawlable Brand List */}
             <ul
               ref={firstSetRef}
-              className="flex shrink-0 items-center gap-2 pr-2 sm:gap-3 sm:pr-3"
+              className="flex shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4"
             >
-              {QUICK_SEARCH_MAKES.map((make) => renderBrandItem(make, false))}
+              {QUICK_SEARCH_MAKE_CATALOG.map((item) =>
+                renderBrandItem(item, false)
+              )}
             </ul>
 
             {/* Visual-Only Loop Continuation (hidden from assistive tech & tab order) */}
             {!prefersReducedMotion && (
               <ul
                 aria-hidden="true"
-                className="flex shrink-0 items-center gap-2 pr-2 sm:gap-3 sm:pr-3"
+                className="flex shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4"
               >
-                {QUICK_SEARCH_MAKES.map((make) => renderBrandItem(make, true))}
+                {QUICK_SEARCH_MAKE_CATALOG.map((item) =>
+                  renderBrandItem(item, true)
+                )}
               </ul>
             )}
           </div>

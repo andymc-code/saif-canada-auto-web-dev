@@ -174,6 +174,7 @@ export function SiteFooter() {
                 <li className="pt-2.5 border-t border-zinc-800/90">
                   <Link
                     href="/admin"
+                    prefetch={false}
                     className="text-xs text-zinc-500 transition-colors hover:text-white"
                   >
                     Dealership Admin Portal
