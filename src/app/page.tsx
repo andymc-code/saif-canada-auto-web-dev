@@ -10,7 +10,9 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { DEALERSHIP_CONFIG } from '@/config/dealership';
+import { QUICK_SEARCH_MAKES } from '@/config/makes';
 import { listVehicles } from '@/lib/vehicles/repository';
+import { QuickSearchByMake } from '@/components/QuickSearchByMake';
 import { VehicleCard } from '@/components/VehicleCard';
 import { BODY_STYLE_OPTIONS, DRIVETRAIN_OPTIONS } from '@/types/vehicle';
 
@@ -21,12 +23,22 @@ export default async function HomePage() {
     status: 'ACTIVE',
     sort: 'newest',
   });
-  const inStockCount = activeVehicles.filter(
-    (v) => v.status === 'InStock'
-  ).length;
+  const inStockVehicles = activeVehicles.filter((v) => v.status === 'InStock');
+  const inStockCount = inStockVehicles.length;
+  const inStockCountsByMake = inStockVehicles.reduce<Record<string, number>>(
+    (acc, vehicle) => {
+      const key = vehicle.make.trim().toLowerCase();
+      if (key) {
+        acc[key] = (acc[key] || 0) + 1;
+      }
+      return acc;
+    },
+    {}
+  );
+
   const featuredVehicles = activeVehicles.slice(0, 6);
   const availableMakes = Array.from(
-    new Set(activeVehicles.map((v) => v.make))
+    new Set([...QUICK_SEARCH_MAKES, ...activeVehicles.map((v) => v.make)])
   ).sort((a, b) => a.localeCompare(b));
 
   return (
@@ -88,108 +100,113 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. Seamless Floating Showroom Search Bar (100% SSR GET Form) */}
-      <div className="relative z-20 mx-auto -mt-10 max-w-7xl px-4 sm:-mt-12 sm:px-6 lg:px-8">
-        <search>
-          <form
-            action="/inventory"
-            method="GET"
-            aria-label="Search dealership inventory"
-            className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-xl"
-          >
-            <div className="grid grid-cols-1 divide-y divide-zinc-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-              <div className="p-4 lg:col-span-3">
-                <label
-                  htmlFor="hero-q"
-                  className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#52525B]"
-                >
-                  Keyword / VIN / Stock #
-                </label>
-                <input
-                  id="hero-q"
-                  name="q"
-                  type="search"
-                  placeholder="RAV4, Hybrid, Stock #..."
-                  enterKeyHint="search"
-                  className="form-control mt-1 w-full border-0 bg-transparent px-0 py-1 text-sm font-medium text-[#0A0A0A] placeholder:text-zinc-400 focus:outline-none"
-                />
-              </div>
+      {/* 2. Seamless Floating Showroom Search Bar + Quick Search by Make Band */}
+      <div className="bg-[#F7F7F8]">
+        <div className="relative z-20 mx-auto -mt-10 max-w-7xl px-4 pb-2 sm:-mt-12 sm:px-6 lg:px-8">
+          <search>
+            <form
+              action="/inventory"
+              method="GET"
+              aria-label="Search dealership inventory"
+              className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-xl"
+            >
+              <div className="grid grid-cols-1 divide-y divide-zinc-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+                <div className="p-4 lg:col-span-3">
+                  <label
+                    htmlFor="hero-q"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#52525B]"
+                  >
+                    Keyword / VIN / Stock #
+                  </label>
+                  <input
+                    id="hero-q"
+                    name="q"
+                    type="search"
+                    placeholder="RAV4, Hybrid, Stock #..."
+                    enterKeyHint="search"
+                    className="form-control mt-1 w-full border-0 bg-transparent px-0 py-1 text-sm font-medium text-[#0A0A0A] placeholder:text-zinc-400 focus:outline-none"
+                  />
+                </div>
 
-              <div className="p-4 lg:col-span-2">
-                <label
-                  htmlFor="hero-make"
-                  className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#52525B]"
-                >
-                  Make
-                </label>
-                <select
-                  id="hero-make"
-                  name="make"
-                  className="form-control mt-1 w-full border-0 bg-transparent px-0 py-1 text-sm font-medium text-[#0A0A0A]"
-                >
-                  <option value="">All Makes</option>
-                  {availableMakes.map((make) => (
-                    <option key={make} value={make}>
-                      {make}
-                    </option>
-                  ))}
-                </select>
-              </div>
+                <div className="p-4 lg:col-span-2">
+                  <label
+                    htmlFor="hero-make"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#52525B]"
+                  >
+                    Make
+                  </label>
+                  <select
+                    id="hero-make"
+                    name="make"
+                    className="form-control mt-1 w-full border-0 bg-transparent px-0 py-1 text-sm font-medium text-[#0A0A0A]"
+                  >
+                    <option value="">All Makes</option>
+                    {availableMakes.map((make) => (
+                      <option key={make} value={make}>
+                        {make}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
-              <div className="p-4 lg:col-span-2">
-                <label
-                  htmlFor="hero-body"
-                  className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#52525B]"
-                >
-                  Body Style
-                </label>
-                <select
-                  id="hero-body"
-                  name="bodyStyle"
-                  className="form-control mt-1 w-full border-0 bg-transparent px-0 py-1 text-sm font-medium text-[#0A0A0A]"
-                >
-                  <option value="">All Styles</option>
-                  {BODY_STYLE_OPTIONS.map((style) => (
-                    <option key={style} value={style}>
-                      {style}
-                    </option>
-                  ))}
-                </select>
-              </div>
+                <div className="p-4 lg:col-span-2">
+                  <label
+                    htmlFor="hero-body"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#52525B]"
+                  >
+                    Body Style
+                  </label>
+                  <select
+                    id="hero-body"
+                    name="bodyStyle"
+                    className="form-control mt-1 w-full border-0 bg-transparent px-0 py-1 text-sm font-medium text-[#0A0A0A]"
+                  >
+                    <option value="">All Styles</option>
+                    {BODY_STYLE_OPTIONS.map((style) => (
+                      <option key={style} value={style}>
+                        {style}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
-              <div className="p-4 lg:col-span-2">
-                <label
-                  htmlFor="hero-drive"
-                  className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#52525B]"
-                >
-                  Drivetrain
-                </label>
-                <select
-                  id="hero-drive"
-                  name="drivetrain"
-                  className="form-control mt-1 w-full border-0 bg-transparent px-0 py-1 text-sm font-medium text-[#0A0A0A]"
-                >
-                  <option value="">All Drivetrains</option>
-                  {DRIVETRAIN_OPTIONS.map((drive) => (
-                    <option key={drive} value={drive}>
-                      {drive}
-                    </option>
-                  ))}
-                </select>
-              </div>
+                <div className="p-4 lg:col-span-2">
+                  <label
+                    htmlFor="hero-drive"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#52525B]"
+                  >
+                    Drivetrain
+                  </label>
+                  <select
+                    id="hero-drive"
+                    name="drivetrain"
+                    className="form-control mt-1 w-full border-0 bg-transparent px-0 py-1 text-sm font-medium text-[#0A0A0A]"
+                  >
+                    <option value="">All Drivetrains</option>
+                    {DRIVETRAIN_OPTIONS.map((drive) => (
+                      <option key={drive} value={drive}>
+                        {drive}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
-              <div className="flex items-stretch p-3 lg:col-span-3">
-                <button
-                  type="submit"
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#0A0A0A] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#C4161C]"
-                >
-                  <Search className="h-4 w-4" aria-hidden="true" />
-                  <span>Search Vehicles</span>
-                </button>
+                <div className="flex items-stretch p-3 lg:col-span-3">
+                  <button
+                    type="submit"
+                    className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#0A0A0A] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#C4161C]"
+                  >
+                    <Search className="h-4 w-4" aria-hidden="true" />
+                    <span>Search Vehicles</span>
+                  </button>
+                </div>
               </div>
-            </div>
-          </form>
-        </search>
+            </form>
+          </search>
+        </div>
+
+        {/* 2b. Interactive Quick Search by Make Scrolling Brand Strip */}
+        <QuickSearchByMake inStockCountsByMake={inStockCountsByMake} />
       </div>
 
       {/* 3. Featured / Live Inventory Section (Crisp White Canvas) */}

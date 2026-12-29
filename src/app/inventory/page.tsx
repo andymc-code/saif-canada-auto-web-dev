@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Filter, RotateCcw, Search } from 'lucide-react';
+import { Filter, RotateCcw, Search, X } from 'lucide-react';
 import { DEALERSHIP_CONFIG } from '@/config/dealership';
+import { QUICK_SEARCH_MAKES } from '@/config/makes';
 import {
   buildBreadcrumbJsonLd,
   buildInventoryItemListJsonLd,
@@ -18,15 +19,6 @@ import {
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: 'Pre-Owned Inventory in Surrey, BC',
-  description:
-    'Browse live in-stock pre-owned cars, SUVs, hybrids, and trucks for sale at Saif Canada Auto in Surrey, BC. Serving Surrey, Delta, Langley, Richmond, Burnaby, and Vancouver.',
-  alternates: {
-    canonical: '/inventory',
-  },
-};
-
 interface InventoryPageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
@@ -38,6 +30,42 @@ function getParam(
   const val = params[key];
   if (Array.isArray(val)) return val[0] || '';
   return val || '';
+}
+
+function resolveCanonicalMake(rawMake: string, knownMakes: string[]): string {
+  const trimmed = rawMake.trim();
+  if (!trimmed) return '';
+  const match = knownMakes.find(
+    (candidate) => candidate.toLowerCase() === trimmed.toLowerCase()
+  );
+  return match || trimmed;
+}
+
+export async function generateMetadata({
+  searchParams,
+}: InventoryPageProps): Promise<Metadata> {
+  const rawParams = await searchParams;
+  const rawMake = getParam(rawParams, 'make');
+  const canonicalMake = resolveCanonicalMake(rawMake, [...QUICK_SEARCH_MAKES]);
+
+  if (canonicalMake) {
+    return {
+      title: `Used ${canonicalMake} Vehicles for Sale in Surrey, BC`,
+      description: `Browse inspected pre-owned ${canonicalMake} vehicles for sale at ${DEALERSHIP_CONFIG.brandName} in Surrey, BC. Serving Surrey, Delta, Langley, Richmond, Burnaby, and Vancouver.`,
+      alternates: {
+        canonical: `/inventory?make=${encodeURIComponent(canonicalMake)}`,
+      },
+    };
+  }
+
+  return {
+    title: 'Pre-Owned Inventory in Surrey, BC',
+    description:
+      'Browse live in-stock pre-owned cars, SUVs, hybrids, and trucks for sale at Saif Canada Auto in Surrey, BC. Serving Surrey, Delta, Langley, Richmond, Burnaby, and Vancouver.',
+    alternates: {
+      canonical: '/inventory',
+    },
+  };
 }
 
 export default async function InventoryPage({
@@ -78,9 +106,13 @@ export default async function InventoryPage({
     }),
   ]);
 
-  const makes = Array.from(new Set(allVehicles.map((v) => v.make))).sort((a, b) =>
-    a.localeCompare(b)
+  const makePool = Array.from(
+    new Set([...QUICK_SEARCH_MAKES, ...allVehicles.map((v) => v.make)])
   );
+  const selectedMake = resolveCanonicalMake(make, makePool);
+  const makes = Array.from(
+    new Set(selectedMake ? [...makePool, selectedMake] : makePool)
+  ).sort((a, b) => a.localeCompare(b));
 
   const hasActiveFilters = Boolean(
     q ||
@@ -127,8 +159,22 @@ export default async function InventoryPage({
                 {filteredVehicles.length === 1 ? 'Vehicle' : 'Vehicles'}
               </p>
               <h1 className="mt-1.5 font-display text-3xl font-bold tracking-[-0.02em] text-[#0A0A0A] sm:text-4xl">
-                Pre-Owned Inventory
+                {selectedMake
+                  ? `Pre-Owned ${selectedMake} Inventory`
+                  : 'Pre-Owned Inventory'}
               </h1>
+              {selectedMake && (
+                <div className="mt-3">
+                  <Link
+                    href="/inventory"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-white px-3 py-1 text-xs font-semibold text-[#0A0A0A] transition-colors hover:border-[#C4161C] hover:text-[#C4161C]"
+                  >
+                    <span>Make: {selectedMake}</span>
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="visually-hidden">Clear make filter</span>
+                  </Link>
+                </div>
+              )}
               <p className="mt-2 max-w-2xl text-sm text-[#52525B]">
                 Inspected pre-owned vehicles available at{' '}
                 {DEALERSHIP_CONFIG.brandName} ({DEALERSHIP_CONFIG.address.streetAddress},
@@ -148,6 +194,7 @@ export default async function InventoryPage({
         {/* Semantic SSR Filter Bar */}
         <search>
           <form
+            key={`${q}|${selectedMake}|${bodyStyle}|${drivetrain}|${fuelType}|${maxPriceRaw}|${statusFilter}|${sortParam}`}
             action="/inventory"
             method="GET"
             aria-label="Filter vehicle inventory"
@@ -198,7 +245,7 @@ export default async function InventoryPage({
                 <select
                   id="filter-make"
                   name="make"
-                  defaultValue={make}
+                  defaultValue={selectedMake}
                   className="form-control w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-[#0A0A0A]"
                 >
                   <option value="">All Makes</option>
